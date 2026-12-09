@@ -137,6 +137,7 @@
   .rc th, .rc td { border:1px solid #999; padding:6px 8px; }
   .rc th { background:#F0F3F9; font-weight:normal; width:22%; }
   .rc td.n { text-align:right; }
+  .rc table.pl { table-layout:fixed; } .rc table.pl th { width:auto; text-align:center; } .rc table.pl td { white-space:nowrap; }
   .rc .sign { text-align:right; margin-top:30px; font-size:15px; line-height:2; }
 
   @media (max-width:1000px) { .cards { grid-template-columns:repeat(3,1fr); } .grid2 { grid-template-columns:1fr; } main { padding:12px; } .kv { grid-template-columns:1fr 1fr; } .f4, .f3 { grid-template-columns:1fr 1fr; } }
@@ -1095,7 +1096,7 @@ function receipt(id, y) {
   const tot = ps.reduce((a, p) => a + p.amt, 0);
   printDoc(`<div class="rc"><h1>수강료 납입 확인서</h1>
     <table><tr><th>학생</th><td>${esc(s.name)} ${esc(s.grade)} ${esc(s.school)}</td><th>학부모</th><td>${esc(s.parent)}</td></tr><tr><th>수강 과목</th><td colspan="3">${esc(clsNames(s)) || "-"}</td></tr><tr><th>기간</th><td colspan="3">${y}년 1월 1일 ~ ${y}년 12월 31일 납부분</td></tr></table>
-    <table><tr><th style="width:auto">납부일</th><th style="width:auto">수강 월</th><th style="width:auto">방법</th><th style="width:auto">금액 (원)</th></tr>${ps.map(p => `<tr><td style="text-align:center">${p.d}</td><td style="text-align:center">${ymLabel(p.ym)}분</td><td style="text-align:center">${esc(p.how)}</td><td class="n">${won(p.amt)}</td></tr>`).join("")}
+    <table class="pl"><colgroup><col style="width:24%"><col style="width:24%"><col style="width:20%"><col style="width:32%"></colgroup><tr><th>납부일</th><th>수강 월</th><th>방법</th><th>금액 (원)</th></tr>${ps.map(p => `<tr><td style="text-align:center">${p.d}</td><td style="text-align:center">${ymLabel(p.ym)}분</td><td style="text-align:center">${esc(p.how)}</td><td class="n">${won(p.amt)}</td></tr>`).join("")}
     <tr><th colspan="3" style="text-align:center">합계</th><td class="n"><b>${won(tot)}</b></td></tr></table>
     <p style="margin-top:20px;font-size:14px">위 금액을 수강료로 납부하였음을 확인합니다.</p>
     <div class="sign">${today().replace(/-/g, ". ")}.<br><b>${esc(st.name || "학원명")}</b> (인)${st.bizNo ? `<br><small>등록번호 ${esc(st.bizNo)}</small>` : ""}${st.tel ? `<br><small>연락처 ${esc(st.tel)}</small>` : ""}</div></div>`, `수강료납입확인서_${s.name}_${y}`);
